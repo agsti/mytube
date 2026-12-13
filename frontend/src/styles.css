@@ -1,0 +1,132 @@
+:root {
+  color-scheme: dark;
+  --booth: #161311;
+  --ink: #f4ecdf;
+  --dust: #a89a8c;
+  --tungsten: #e6a23c;
+  --ember: #ff6b4a;
+  --recess: #070605;
+  --line: #5c5146;
+  --font-display: "Fraunces", "Iowan Old Style", Palatino, serif;
+  --font-ui: "Outfit", "Avenir Next", "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 18% -8%, #3a2a1c 0%, transparent 46%),
+    var(--booth);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+
+.page {
+  max-width: 52rem;
+  margin: 0 auto;
+  padding: 4.5rem 1.25rem 3rem;
+}
+
+h1 {
+  margin: 0 0 1.75rem;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2.75rem, 8vw, 4.25rem);
+  letter-spacing: -0.035em;
+  line-height: 0.92;
+}
+
+form label {
+  display: block;
+  margin-bottom: 0.35rem;
+}
+
+.row {
+  display: flex;
+  gap: 0.85rem;
+  align-items: stretch;
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.7rem 0;
+  border: none;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+}
+
+input::placeholder {
+  color: var(--dust);
+}
+
+button {
+  padding: 0.7rem 1.15rem;
+  border: none;
+  background: var(--tungsten);
+  color: #1a1208;
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+input:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--tungsten);
+  outline-offset: 3px;
+}
+
+.alert {
+  margin: 0.9rem 0 0;
+  color: var(--ember);
+}
+
+.now h2 {
+  margin: 2rem 0 0.2rem;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.75rem;
+  line-height: 1.2;
+}
+
+.duration {
+  margin: 0 0 0.85rem;
+  color: var(--dust);
+}
+
+.gate {
+  background: var(--recess);
+  padding: 0.45rem;
+  box-shadow: inset 0 0 0 1px #8a6230;
+}
+
+video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: black;
+}
+
+@media (max-width: 640px) {
+  .page {
+    padding-top: 2.5rem;
+  }
+
+  .row {
+    flex-direction: column;
+  }
+}
